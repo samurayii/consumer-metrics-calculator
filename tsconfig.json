@@ -1,0 +1,23 @@
+{
+    "compilerOptions": {
+        "target": "esnext",
+        "lib": ["esnext"],
+        "module": "nodenext",
+        "types": ["node"],
+        "rootDir": "./src",
+        "resolveJsonModule": true,
+        "allowJs": true,
+        "outDir": "./dist",
+        "esModuleInterop": true,
+        "forceConsistentCasingInFileNames": true,
+        "strict": true,
+        "noImplicitAny": true,
+        "noImplicitThis": true,
+        "skipLibCheck": true,
+        "removeComments": true,
+        "sourceMap": false
+    },
+    "include": ["src/**/*.ts"],
+    "exclude": ["node_modules"],
+    "lib": "esnext"
+}

@@ -1,0 +1,45 @@
+{
+    "name": "customer-metrics-calculator",
+    "version": "0.1.1",
+    "description": "Template for job",
+    "scripts": {
+        "up": "ncu --configFilePath ./_common --configFileName ncu_config.json --upgrade && rimraf ./package-lock.json && npm i && ncu --configFilePath ./_common --configFileName ncu_config.json",
+        "ncu": "ncu --configFilePath ./_common --configFileName ncu_config.json",
+        "build": "rimraf ./dist && tsc --project ./tsconfig.json && node ./_common/copy.js && node ./_common/remover.js",
+        "build:dev": "rimraf ./dist && npx eslint && tsc --project ./tsconfig.json && node ./_common/copy.js && node ./_common/remover.js",
+        "docker:build": "node ./_common/build/build.js",
+        "docker:publish": "npm run docker:build && node ./_common/build/tag.js && node ./_common/build/push_version.js && node ./_common/build/push_latest.js"
+    },
+    "homepage": "https://gitlab.samokat.io/performance/customer-metrics-calculator#readme",
+    "bugs": {
+        "url": "https://gitlab.samokat.io/performance/customer-metrics-calculator/issues"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://gitlab.samokat.io/performance/customer-metrics-calculator.git"
+    },
+    "keywords": [
+        "job",
+        "metrics"
+    ],
+    "author": "Nuzhnov A.A.",
+    "license": "GNU GPLv3",
+    "main": "index.js",
+    "devDependencies": {
+        "@eslint/eslintrc": "^3.3.7",
+        "@eslint/js": "=10.0.1",
+        "@types/node": "=26.6.10",
+        "eslint": "=10.15.0",
+        "rimraf": "^6.1.4",
+        "typescript": "=6.0.3",
+        "typescript-eslint": "=8.74.0"
+    },
+    "dependencies": {
+        "ajv": "^8.20.0",
+        "chalk": "^6.0.1",
+        "commander": "^15.1.0",
+        "got": "^16.3.1",
+        "smol-toml": "^1.9.1",
+        "yaml": "^2.9.1"
+    }
+}

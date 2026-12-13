@@ -1,0 +1,256 @@
+{
+    "type": "object",
+    "properties": {
+        "job": {
+            "type": "object",
+            "default": {},
+            "env": "CMC_JOB",
+            "properties": {
+                "enable": {
+                    "type": "boolean",
+                    "default": false,
+                    "env": "CMC_JOB_ENABLE"
+                },
+                "name": {
+                    "type": "string",
+                    "default": "",
+                    "minLength": 1,
+                    "maxLength": 32,
+                    "env": "CMC_JOB_NAME"
+                }
+            },
+            "additionalProperties": false,
+            "required": [
+                "enable",
+                "name"
+            ]
+        },
+        "logger": {
+            "type": "object",
+            "default": {},
+            "env": "CMC_LOGGER",
+            "properties": {
+                "enable": {
+                    "type": "boolean",
+                    "default": true,
+                    "env": "CMC_LOGGER_ENABLE"
+                },
+                "name": {
+                    "type": "string",
+                    "default": "",
+                    "minLength": 0,
+                    "maxLength": 12,
+                    "env": "CMC_LOGGER_NAME"
+                },
+                "level": {
+                    "type": "string",
+                    "default": "info",
+                    "env": "CMC_LOGGER_LEVEL",
+                    "enum": ["fatal","info","error","warn","debug","trace"]
+                },
+                "timestamp": {
+                    "type": "string",
+                    "default": "none",
+                    "env": "CMC_LOGGER_TIMESTAMP",
+                    "enum": ["iso","unix","none"]
+                },
+                "format": {
+                    "type": "string",
+                    "default": "json",
+                    "env": "CMC_LOGGER_FORMAT",
+                    "enum": ["json","text"]
+                },
+                "labels": {
+                    "type": "object",
+                    "default": {},
+                    "env": "CMC_LOGGER_LABELS"
+                },
+                "separator": {
+                    "type": "string",
+                    "default": ":",
+                    "minLength": 1,
+                    "maxLength": 3,
+                    "env": "CMC_LOGGER_SEPARATOR"
+                }
+            },
+            "additionalProperties": false,
+            "required": [
+                "level",
+                "timestamp",
+                "format",
+                "labels",
+                "separator"
+            ]
+        },
+        "sender": {
+            "type": "object",
+            "default": {},
+            "env": "CMC_SENDER",
+            "properties": {
+                "timeout": {
+                    "type": "string",
+                    "default": "30s",
+                    "env": "CMC_SENDER_TIMEOUT",
+                    "pattern": "^[0-9]{1}[smhd]{0,1}[0-9smhd]*[mhsd]{1}"
+                },
+                "port": {
+                    "type": "integer",
+                    "default": 80,
+                    "env": "CMC_SENDER_PORT",
+                    "minimum": 1,
+                    "maximum": 65535
+                },
+                "buffer": {
+                    "type": "integer",
+                    "default": 1000,
+                    "env": "CMC_SENDER_BUFFER",
+                    "minimum": 1
+                },
+                "protocol": {
+                    "type": "string",
+                    "default": "http",
+                    "env": "CMC_SENDER_PROTOCOL",
+                    "enum": ["https","http"]
+                },
+                "host": {
+                    "type": "string",
+                    "default": "",
+                    "env": "CMC_SENDER_HOST",
+                    "minLength": 1,
+                    "maxLength": 128
+                },
+                "path": {
+                    "type": "string",
+                    "default": "",
+                    "env": "CMC_SENDER_PATH",
+                    "minLength": 0
+                },
+                "repeat": {
+                    "type": "object",
+                    "default": {},
+                    "env": "CMC_SENDER_REPEAT",
+                    "properties": {
+                        "count": {
+                            "type": "integer",
+                            "default": 3,
+                            "env": "CMC_SENDER_REPEAT_COUNT",
+                            "minimum": 1
+                        },
+                        "interval": {
+                            "type": "string",
+                            "default": "5s",
+                            "env": "CMC_SENDER_REPEAT_INTERVAL",
+                            "pattern": "^[0-9]{1}[smhd]{0,1}[0-9smhd]*[mhsd]{1}"
+                        }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                        "count",
+                        "interval"
+                    ]
+                },
+                "headers": {
+                    "type": "object",
+                    "default": {},
+                    "env": "CMC_SENDER_HEADERS"
+                }
+            },
+            "additionalProperties": false,
+            "required": [
+                "timeout",
+                "port",
+                "protocol",
+                "host",
+                "path",
+                "repeat",
+                "headers",
+                "buffer"
+            ]
+        },
+        "extractor": {
+            "type": "object",
+            "default": {},
+            "env": "CMC_EXTRACTOR",
+            "properties": {
+                "timeout": {
+                    "type": "string",
+                    "default": "30s",
+                    "env": "CMC_EXTRACTOR_TIMEOUT",
+                    "pattern": "^[0-9]{1}[smhd]{0,1}[0-9smhd]*[mhsd]{1}"
+                },
+                "port": {
+                    "type": "integer",
+                    "default": 80,
+                    "env": "CMC_EXTRACTOR_PORT",
+                    "minimum": 1,
+                    "maximum": 65535
+                },
+                "protocol": {
+                    "type": "string",
+                    "default": "http",
+                    "env": "CMC_EXTRACTOR_PROTOCOL",
+                    "enum": ["https","http"]
+                },
+                "host": {
+                    "type": "string",
+                    "default": "",
+                    "env": "CMC_EXTRACTOR_HOST",
+                    "minLength": 1,
+                    "maxLength": 128
+                },
+                "path": {
+                    "type": "string",
+                    "default": "",
+                    "env": "CMC_EXTRACTOR_PATH",
+                    "minLength": 0
+                },
+                "repeat": {
+                    "type": "object",
+                    "default": {},
+                    "env": "CMC_EXTRACTOR_REPEAT",
+                    "properties": {
+                        "count": {
+                            "type": "integer",
+                            "default": 3,
+                            "env": "CMC_EXTRACTOR_REPEAT_COUNT",
+                            "minimum": 1
+                        },
+                        "interval": {
+                            "type": "string",
+                            "default": "5s",
+                            "env": "CMC_EXTRACTOR_REPEAT_INTERVAL",
+                            "pattern": "^[0-9]{1}[smhd]{0,1}[0-9smhd]*[mhsd]{1}"
+                        }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                        "count",
+                        "interval"
+                    ]
+                },
+                "headers": {
+                    "type": "object",
+                    "default": {},
+                    "env": "CMC_EXTRACTOR_HEADERS"
+                }
+            },
+            "additionalProperties": false,
+            "required": [
+                "timeout",
+                "port",
+                "protocol",
+                "host",
+                "path",
+                "repeat",
+                "headers"
+            ]
+        }
+    },
+    "additionalProperties": false,
+    "required": [
+        "logger",
+        "job",
+        "sender",
+        "extractor"
+    ]
+}

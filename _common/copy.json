@@ -1,0 +1,6 @@
+[
+    {
+        "from": "./package-lock.json",
+        "to": "./dist/package-lock.json"
+    }
+]

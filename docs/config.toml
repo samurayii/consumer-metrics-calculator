@@ -1,0 +1,41 @@
+[logger]                    # настройка логгера
+    enable = true           # активация
+    name = ""               # имя родительского логгера
+    level = "error"         # уровень (fatal, error, warn, info, debug, trace)
+    timestamp = "none"      # вывод времени "none", "unix" или "iso"
+    format = "json"         # формат логов "text" или "json"
+    separator = ":"         # разделитель для названий модулей
+    [logger.labels]         # метаданные
+        key1 = "key1-val"
+        key2 = "key2-val"
+
+[job]                   # настройка задачи 
+    name = ""           # имя задачи
+    enable = false      # активация
+
+[sender]                    # настройка точек назначения (http)
+    port = 80               # порт
+    protocol = "http"       # протокол, http или https
+    host = ""               # хост
+    path = ""               # путь запроса
+    timeout = "30s"         # время запроса
+    buffer = 1000           # метрик в пакете
+    [sender.repeat]         # настройка повторной отправки
+        count = 3                   # количество попыток
+        interval = "5s"             # интервал
+    [sender.headers]                # заголовки запроса
+        header1 = "header1-val"     
+        header2 = "header2-val"
+
+[extractor]                 # настройка точек извлечения (http)
+    port = 80               # порт
+    protocol = "http"       # протокол, http или https
+    host = ""               # хост
+    path = ""               # путь запроса
+    timeout = "30s"         # время запроса
+    [extractor.repeat]      # настройка повторной отправки
+        count = 3                   # количество попыток
+        interval = "5s"             # интервал
+    [extractor.headers]             # заголовки запроса
+        header1 = "header1-val"     
+        header2 = "header2-val"
