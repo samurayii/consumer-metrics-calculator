@@ -7,3 +7,7 @@ Thumbs.db
 .vscode
 run.txt
 _tmp
+zip
+*.zip
+*.rar
+*.7z
