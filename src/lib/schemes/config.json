@@ -17,12 +17,25 @@
                     "minLength": 1,
                     "maxLength": 32,
                     "env": "CMC_JOB_NAME"
+                },
+                "last_month_count": {
+                    "type": "integer",
+                    "default": 3,
+                    "env": "CMC_JOB_LAST_MONTH_COUNT",
+                    "minimum": 1
+                },
+                "tags": {
+                    "type": "object",
+                    "default": {},
+                    "env": "CMC_JOB_TAGS"
                 }
             },
             "additionalProperties": false,
             "required": [
                 "enable",
-                "name"
+                "name",
+                "last_month_count",
+                "tags"
             ]
         },
         "logger": {

@@ -4,6 +4,7 @@ import { ISender, ISenderConfig } from "./interfaces";
 import got, { OptionsOfTextResponseBody }  from "got";
 import chalk from "chalk";
 import { getErrorMessageHelper, getErrorStackHelper } from "../_helpers/error_helpers";
+import { IMetric } from "../metrics-extractor";
 
 export * from "./interfaces";
 
@@ -18,11 +19,33 @@ export class Sender implements ISender {
         this._buffer = [];
     }
 
-    async push (record: string): Promise<void> {
-        this._buffer.push(record);
-        if (this._buffer.length >= this._config.buffer) {
-            return this.flush();
+    async push (record: IMetric): Promise<void> {
+
+        if (record.metric["__name__"] === undefined) {
+            return;
         }
+        
+        const metric_name = record.metric["__name__"];
+        const tags_string: string[] = [];
+
+        delete record.metric["__name__"];
+
+        for (const tag_name in record.metric) {
+            const tag_value = record.metric[tag_name];
+            tags_string.push(`${tag_name}="${`${tag_value}`.replace(/"/g, "\\\"")}"`);
+        }
+
+        const metric_string = `${metric_name}{${tags_string.join(", ")}}`;
+
+        for (const point of record.points) {
+
+            this._buffer.push(`${metric_string} ${point.value} ${point.timestamp}`);
+            if (this._buffer.length >= this._config.buffer) {
+                await this.flush();
+            }
+
+        }       
+        
     }
 
     flush (): Promise<void> {

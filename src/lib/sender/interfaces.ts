@@ -1,3 +1,5 @@
+import { IMetric } from "../metrics-extractor";
+
 export interface ISenderConfig {
     timeout: string
     port: number
@@ -15,6 +17,6 @@ export interface ISenderConfig {
 }
 
 export interface ISender {
-    push: (record: string) => Promise<void>
+    push: (record: IMetric) => Promise<void>
     flush: () => Promise<void>
 }

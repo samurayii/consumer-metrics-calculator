@@ -9,9 +9,13 @@
         key1 = "key1-val"
         key2 = "key2-val"
 
-[job]                   # настройка задачи 
-    name = ""           # имя задачи
-    enable = false      # активация
+[job]                       # настройка задачи 
+    name = ""               # имя задачи
+    enable = false          # активация
+    last_month_count = 3    # количество месяцев для обработки (текущий считается)
+    [job.tags]              # теги задачи
+        key1 = "key1-val"
+        key2 = "key2-val"
 
 [sender]                    # настройка точек назначения (http)
     port = 80               # порт

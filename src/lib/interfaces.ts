@@ -6,6 +6,10 @@ export interface IJobConfig {
     job: {
         enable: boolean
         name: string
+        last_month_count: number
+        tags: {
+            [key: string]: string
+        }
     }
     logger: ILocalLoggerConfig
     sender: ISenderConfig

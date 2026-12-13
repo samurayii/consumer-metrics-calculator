@@ -20,12 +20,6 @@ export class MetricsExtractor implements IMetricsExtractor {
 
         return new Promise( async (resolve) => {
 
-//fin_ops:product_amount:24h{}[360d]
-
-console.log(query);
-
-
-
             const sendRequest = async (attempts_number: number): Promise<void> => {
 
                 const url = `${this._config.protocol}://${this._config.host}:${this._config.port}${this._config.path}?query=${query}`;
