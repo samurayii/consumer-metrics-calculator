@@ -59,4 +59,7 @@ if (validate(config) === false) {
     process.exit(1);
 }
 
+config.sender.path = `/${config.sender.path.replace(/(^\/|\/$)/g,"")}`;
+config.extractor.path = `/${config.extractor.path.replace(/(^\/|\/$)/g,"")}`;
+
 export default config;
