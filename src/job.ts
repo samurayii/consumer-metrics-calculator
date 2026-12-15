@@ -37,7 +37,7 @@ export async function jobStartup(
 
         logger.info(`Calculations metric ${chalk.green("fin_ops:consumer_object_amount:24h")}, month ${chalk.green(current_month)}, year ${chalk.green(current_year)} ....`);
 
-        const metrics_consumer_object_amount = await extractor.request(`(sum by (tenant, tenant_name, provider, provider_name, money, yl, yl_name, month, month_name, year) (last_over_time(fin_ops:product_amount:24h{month="${current_month}", year="${current_year}"}[24h])))[180d:24h]`);
+        const metrics_consumer_object_amount = await extractor.request(`(sum by (tenant, tenant_name, provider, provider_name, money, yl, yl_name, month, month_name, year) (last_over_time(fin_ops:product_amount:24h{month="${current_month}", year="${current_year}"}[24h])))[365d:24h]`);
     
         if (metrics_consumer_object_amount.length > 0) {
 
@@ -70,7 +70,7 @@ export async function jobStartup(
         logger.info(`Calculations metric ${chalk.green("fin_ops:consumer_object_amount:24h")}, month ${chalk.green(current_month)}, year ${chalk.green(current_year)} COMPLETED`);
         logger.info(`Calculations metric ${chalk.green("fin_ops:consumer_object_amount_nds:24h")}, month ${chalk.green(current_month)}, year ${chalk.green(current_year)} ....`);
 
-        const metrics_consumer_object_amount_nds = await extractor.request(`(sum by (tenant, tenant_name, provider, provider_name, money, yl, yl_name, month, month_name, year) (last_over_time(fin_ops:product_amount_nds:24h{month="${current_month}", year="${current_year}"}[24h])))[180d:24h]`);
+        const metrics_consumer_object_amount_nds = await extractor.request(`(sum by (tenant, tenant_name, provider, provider_name, money, yl, yl_name, month, month_name, year) (last_over_time(fin_ops:product_amount_nds:24h{month="${current_month}", year="${current_year}"}[24h])))[365d:24h]`);
     
         if (metrics_consumer_object_amount_nds.length > 0) {
 
@@ -103,7 +103,7 @@ export async function jobStartup(
         logger.info(`Calculations metric ${chalk.green("fin_ops:consumer_object_amount_nds:24h")}, month ${chalk.green(current_month)}, year ${chalk.green(current_year)} COMPLETED`);
         logger.info(`Calculations metric ${chalk.green("fin_ops:consumer_object_amount_total:1month")}, month ${chalk.green(current_month)}, year ${chalk.green(current_year)} ....`);
 
-        const metrics_consumer_object_amount_total = await extractor.request(`sum by (tenant, tenant_name, provider, provider_name, money, yl, yl_name, month, month_name, year) (sum_over_time(fin_ops:product_amount:24h{month="${current_month}", year="${current_year}"}[180d]))`);
+        const metrics_consumer_object_amount_total = await extractor.request(`sum by (tenant, tenant_name, provider, provider_name, money, yl, yl_name, month, month_name, year) (sum_over_time(fin_ops:product_amount:24h{month="${current_month}", year="${current_year}"}[365d]))`);
 
         if (metrics_consumer_object_amount_total.length > 0) {
 
@@ -136,7 +136,7 @@ export async function jobStartup(
         logger.info(`Calculations metric ${chalk.green("fin_ops:consumer_object_amount_total:1month")}, month ${chalk.green(current_month)}, year ${chalk.green(current_year)} COMPLETED`);
         logger.info(`Calculations metric ${chalk.green("fin_ops:consumer_object_amount_nds_total:1month")}, month ${chalk.green(current_month)}, year ${chalk.green(current_year)} ....`);
 
-        const metrics_consumer_object_amount_nds_total = await extractor.request(`sum by (tenant, tenant_name, provider, provider_name, money, yl, yl_name, month, month_name, year) (sum_over_time(fin_ops:product_amount_nds:24h{month="${current_month}", year="${current_year}"}[180d]))`);
+        const metrics_consumer_object_amount_nds_total = await extractor.request(`sum by (tenant, tenant_name, provider, provider_name, money, yl, yl_name, month, month_name, year) (sum_over_time(fin_ops:product_amount_nds:24h{month="${current_month}", year="${current_year}"}[365d]))`);
 
         if (metrics_consumer_object_amount_nds_total.length > 0) {
 
